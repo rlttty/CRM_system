@@ -41,7 +41,7 @@ CRM-система предназначена для автоматизации 
 Клонируйте репозиторий из GitHub и перейдите в директорию проекта:
 
 ```bash
-git clone <URL_ВАШЕГО_РЕПОЗИТОРИЯ>
+git clone git@github.com:rlttty/CRM_system.git
 cd CRM_system
 ```
 
