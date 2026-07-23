@@ -17,9 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
+from django.contrib.auth.views import LoginView, LogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('products/', include('marketing.urls')),  # Подключаем маркетинг
+    path('login/', LoginView.as_view(), name='login'),
+    path('accounts/logout/', LogoutView.as_view(), name='logout'),
+    path('', include('marketing.urls')),
     path('', TemplateView.as_view(template_name='_base.html'), name='home'),
 ]

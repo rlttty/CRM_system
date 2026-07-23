@@ -1,49 +1,82 @@
 from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import F
-from .models import Service
 from django.urls import reverse_lazy
-from .forms import ServiceForm
+from .models import Service, Campaign
+from .forms import ServiceForm, CampaignForm
 
-class ServiceListView(ListView):
+
+class ServiceListView(LoginRequiredMixin, ListView):
     model = Service
     template_name = 'products/products-list.html'
     context_object_name = 'products'  # Переменная, которую ждет цикл {% for product in products %}
 
     def get_queryset(self):
-        # Точно так же на лету переименовываем 'title' в 'name' для совместимости с версткой
+        # Переименовываем 'title' в 'name' для совместимости с версткой
         return Service.objects.annotate(name=F('title'))
 
 
-class ServiceCreateView(CreateView):
+class ServiceCreateView(LoginRequiredMixin, CreateView):
     model = Service
     form_class = ServiceForm
-    template_name = 'products/products-create.html'  # Укажем стандартное имя для шаблона формы
-    success_url = reverse_lazy('service_list')  # После создания возвращаем на список услуг
+    template_name = 'products/products-create.html'
+    success_url = reverse_lazy('service_list')
 
 
-class ServiceDetailView(DetailView):
+class ServiceDetailView(LoginRequiredMixin, DetailView):
     model = Service
     template_name = 'products/products-detail.html'
 
 
-class ServiceUpdateView(UpdateView):
+class ServiceUpdateView(LoginRequiredMixin, UpdateView):
     model = Service
-    # Указываем поля, которые можно редактировать (как при создании)
     fields = ['title', 'description', 'price']
-
     template_name = 'products/products-edit.html'
 
-    # Куда перенаправить пользователя после успешного изменения?
-    # Давай отправим его обратно на детальную страницу этой же услуги
-    def get_success_url(url):
-        return reverse_lazy('service_detail', kwargs={'pk': url.object.pk})
+    def get_success_url(self):
+        return reverse_lazy('service_detail', kwargs={'pk': self.object.pk})
 
 
-class ServiceDeleteView(DeleteView):
+class ServiceDeleteView(LoginRequiredMixin, DeleteView):
     model = Service
-    # Указываем твой готовый шаблон:
     template_name = 'products/products-delete.html'
+    success_url = reverse_lazy('service_list')
 
-    # После успешного удаления объекта больше не существует,
-    # поэтому перенаправляем пользователя на общий список услуг:
-    success_url = reverse_lazy('service_list')  # Замени 'service_list' на имя твоего URL со списком услуг
+
+class CampaignListView(LoginRequiredMixin, ListView):
+    model = Campaign
+    template_name = 'ads/ads-list.html'
+    context_object_name = 'ads'
+
+class CampaignDetailView(LoginRequiredMixin, DetailView):
+    model = Campaign
+    template_name = 'ads/ads-detail.html'
+
+class CampaignCreateView(LoginRequiredMixin, CreateView):
+    model = Campaign
+    form_class = CampaignForm
+    template_name = 'ads/ads-create.html'
+    success_url = reverse_lazy('campaign_list')
+
+class CampaignUpdateView(LoginRequiredMixin, UpdateView):
+    model = Campaign
+    form_class = CampaignForm
+    template_name = 'ads/ads-edit.html'
+
+    def get_success_url(self):
+        return reverse_lazy('campaign_detail', kwargs={'pk': self.object.pk})
+
+class CampaignDeleteView(LoginRequiredMixin, DeleteView):
+    model = Campaign
+    template_name = 'ads/ads-delete.html'
+    success_url = reverse_lazy('campaign_list')
+
+
+class CampaignStatisticView(LoginRequiredMixin, ListView):
+    model = Campaign
+    template_name = 'ads/ads-statistic.html'
+    context_object_name = 'ads'
+
+    def get_queryset(self):
+        # Оставляем только эффективный запрос к БД без ручных циклов
+        return super().get_queryset().select_related('service')
