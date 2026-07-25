@@ -1,8 +1,10 @@
-from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView
+from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView, TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import F
 from django.urls import reverse_lazy
+from django.db.models import Count, Sum, Q
 from .models import Service, Campaign
+from clients.models import Lead, Client
 from .forms import ServiceForm, CampaignForm
 
 
@@ -72,11 +74,14 @@ class CampaignDeleteView(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy('campaign_list')
 
 
-class CampaignStatisticView(LoginRequiredMixin, ListView):
-    model = Campaign
-    template_name = 'ads/ads-statistic.html'
-    context_object_name = 'ads'
+class CampaignStatisticView(TemplateView):
+    template_name = 'users/index.html'
 
-    def get_queryset(self):
-        # Оставляем только эффективный запрос к БД без ручных циклов
-        return super().get_queryset().select_related('service')
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Передаем счетчики, которые ожидает шаблон:
+        context['products_count'] = Service.objects.count()
+        context['advertisements_count'] = Campaign.objects.count()
+        context['leads_count'] = Lead.objects.count()
+        context['customers_count'] = Client.objects.count()
+        return context

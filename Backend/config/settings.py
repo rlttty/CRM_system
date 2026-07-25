@@ -140,7 +140,7 @@ STATIC_URL = 'static/'
 
 
 # Куда отправлять после успешного входа:
-LOGIN_REDIRECT_URL = '/products/'
+LOGIN_REDIRECT_URL = '/'
 
 # Куда отправлять после выхода из системы:
 LOGOUT_REDIRECT_URL = '/login/'

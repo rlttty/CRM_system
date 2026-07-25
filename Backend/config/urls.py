@@ -24,5 +24,7 @@ urlpatterns = [
     path('login/', LoginView.as_view(), name='login'),
     path('accounts/logout/', LogoutView.as_view(), name='logout'),
     path('', include('marketing.urls')),
+    path('', include('clients.urls')),
+    path('', include('contracts.urls')),
     path('', TemplateView.as_view(template_name='_base.html'), name='home'),
 ]
