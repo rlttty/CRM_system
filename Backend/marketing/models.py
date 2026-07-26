@@ -1,4 +1,6 @@
 from django.db import models
+from django.db.models import Sum
+
 
 class Service(models.Model):
     title = models.CharField(max_length=255, verbose_name="Название услуги")
@@ -30,6 +32,25 @@ class Campaign(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def contracts_total_amount(self):
+        """Сумма всех заключенных контрактов по этой кампании."""
+        from contracts.models import Contract
+
+        # Связь в модели Contract идет через поле clients (во множественном числе)
+        total = Contract.objects.filter(
+            clients__lead__campaign=self
+        ).aggregate(total=Sum('amount'))['total']
+
+        return total or 0.00
+
+    @property
+    def contracts_to_budget_ratio(self):
+        """Соотношение контрактов к затратам (бюджету)."""
+        if self.budget and self.budget > 0:
+            return round(float(self.contracts_total_amount) / float(self.budget), 2)
+        return 0.00
 
     class Meta:
         verbose_name = "Рекламная кампания"

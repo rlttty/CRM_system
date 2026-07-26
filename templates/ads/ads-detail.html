@@ -19,20 +19,44 @@
                 </p>
 
                 <p class="card-text">
-                    <strong>Бюджет:</strong> {{ object.budget }} тг.
+                    <strong>Бюджет (Затраты):</strong> {{ object.budget }} тг.
                 </p>
 
+                <!-- Статистика активности -->
                 <div class="row my-3">
-                    <div class="col-6">
-                        <div class="p-2 border rounded bg-white text-center">
+                    <div class="col-4">
+                        <div class="p-2 border rounded bg-white text-center shadow-sm">
                             <small class="text-muted d-block">Клики</small>
                             <span class="fw-bold fs-5">{{ object.clicks }}</span>
                         </div>
                     </div>
-                    <div class="col-6">
-                        <div class="p-2 border rounded bg-white text-center">
+                    <div class="col-4">
+                        <div class="p-2 border rounded bg-white text-center shadow-sm">
                             <small class="text-muted d-block">Лиды</small>
                             <span class="fw-bold fs-5">{{ object.leads_count }}</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 border rounded bg-white text-center shadow-sm">
+                            <small class="text-muted d-block">Сумма контрактов</small>
+                            <span class="fw-bold fs-5 text-success">{{ contracts_sum }} тг.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блок окупаемости и эффекта (требование куратора) -->
+                <div class="p-3 border rounded bg-white my-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong class="d-block">Соотношение контрактов к затратам (ROI):</strong>
+                            <small class="text-muted">Показывает локальную окупаемость бюджета кампании</small>
+                        </div>
+                        <div>
+                            {% if contracts_to_expenses_ratio > 0 %}
+                                <span class="badge bg-primary fs-5">{{ contracts_to_expenses_ratio }}x</span>
+                            {% else %}
+                                <span class="badge bg-secondary fs-6">0x (Нет окупаемости)</span>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
