@@ -10,7 +10,7 @@ django.setup()
 
 BASE_DIR = Path(__file__).resolve().parent
 FIXTURES_DIR = BASE_DIR / "fixtures"
-OUTPUT_FILE = FIXTURES_DIR / "initial_data.json"
+OUTPUT_FILE = FIXTURES_DIR / "fixtures_dump.json"
 
 
 def dump_fixtures():

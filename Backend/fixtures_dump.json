@@ -732,8 +732,8 @@
     "model": "auth.user",
     "pk": 1,
     "fields": {
-        "password": "pbkdf2_sha256$1200000$yRYHwtOkzXxpVJiXKuuADP$TGi+pg7tjyXmu9zhelGUF7S803JMnm3oVvz5iG5f9fs=",
-        "last_login": "2026-07-25T16:41:30.737Z",
+        "password": "pbkdf2_sha256$1200000$nMOOZRfwwuDHWHdLuzv11u$xyoOaFmRJscLHPiHDAhbgfZHt0Hah/uRDrysJgHEYVY=",
+        "last_login": "2026-07-26T09:11:23.760Z",
         "is_superuser": true,
         "username": "admin",
         "first_name": "",
@@ -750,8 +750,8 @@
     "model": "auth.user",
     "pk": 2,
     "fields": {
-        "password": "pbkdf2_sha256$1200000$2dmg63XGTiDyNYBpo5sbag$gIn9I7Uiyoa7IqOAcfjBhiqbeBZusuPe25k4kJYiz/4=",
-        "last_login": "2026-07-25T16:36:34.765Z",
+        "password": "pbkdf2_sha256$1200000$JKcMVNnkMRDrYXOhXTSLmt$KIOJ3tokbXXhDWL2sMnHzGO6KT7/W6WNeTBfomgQXbA=",
+        "last_login": "2026-07-26T09:11:55.592Z",
         "is_superuser": false,
         "username": "Сергей",
         "first_name": "",
@@ -770,7 +770,7 @@
     "model": "auth.user",
     "pk": 3,
     "fields": {
-        "password": "pbkdf2_sha256$1200000$lOP8UvF6IpiFxrO8tBQHD2$Ww5KA4xqjfKphN0aaQzJujLrge6En8MSc9kJtT80lLQ=",
+        "password": "pbkdf2_sha256$1200000$igxRHiPO6Bpz2Hzocm4rNW$duyhSc2LsTFW7sFPeWCBngjc4O8HyqBktc2enbOh6M0=",
         "last_login": null,
         "is_superuser": false,
         "username": "Олег",
@@ -790,7 +790,7 @@
     "model": "auth.user",
     "pk": 4,
     "fields": {
-        "password": "pbkdf2_sha256$1200000$z8w0368qMcQIQB9VwrPBgN$QOaAl5AjC73qi90pG+xT1/L2WDfbdHDfpNYUadSEFGY=",
+        "password": "pbkdf2_sha256$1200000$Ns4DTLEUiqLTFXhxkwexQK$OInLY8QpO1kGg8XmDQxtm/pNy0SYom2bnEl2Lu+ghfo=",
         "last_login": "2026-07-25T16:37:39.882Z",
         "is_superuser": false,
         "username": "Иван",
@@ -810,7 +810,7 @@
     "model": "auth.user",
     "pk": 5,
     "fields": {
-        "password": "pbkdf2_sha256$1200000$lhQGQCnOuveHNAlI810zzZ$Ml8VbZMY2TZU9pPCsRSYEg+LCMyZSsXHxZq3ZtqXT1w=",
+        "password": "pbkdf2_sha256$1200000$ulBplYSi6n9YscNvBNwcIh$8csypcpN1X2+DV3eWrD7Gn4n/q5pe3sck5M1HaiUrbM=",
         "last_login": null,
         "is_superuser": false,
         "username": "Анна",
@@ -830,7 +830,7 @@
     "model": "auth.user",
     "pk": 6,
     "fields": {
-        "password": "pbkdf2_sha256$1200000$rdobTWJ9TYtu6LhIpSNFZF$oSMUlPaI63iAp/c8rpjoK/u6F9v6auL+i777R213Tlg=",
+        "password": "pbkdf2_sha256$1200000$Fj6bz3THO9boT4uW9jOj8t$dSzZcqBW4zMLUxsWikdxzmH3AnzLyvfUl9e4nok+0rM=",
         "last_login": "2026-07-25T16:37:00.464Z",
         "is_superuser": false,
         "username": "Роман",
@@ -850,7 +850,7 @@
     "model": "auth.user",
     "pk": 7,
     "fields": {
-        "password": "pbkdf2_sha256$1200000$P3iwjfDMnUjsKVxGAIpdQm$t6UOUVPN4cPY4cAUnt4T6tSbt0L3J0PgcfBP++cKTtE=",
+        "password": "pbkdf2_sha256$1200000$tXtCou1L2iaDSd7prpdOwc$ZGiS/fWHikw28krDTKXSimYUG4jT6Hod8RUX3sX7Vmc=",
         "last_login": null,
         "is_superuser": false,
         "username": "Дмитрий",
@@ -956,10 +956,10 @@
 },
 {
     "model": "sessions.session",
-    "pk": "b10mawqbete95mizzpgp8hwztb9w5fri",
+    "pk": "8o02wflq8igkvzclf9j997gj51qpe2mg",
     "fields": {
-        "session_data": ".eJxVjLsOwjAMAP_FM4ripm2Sjux8Q-XYLimgROpjQvw7qtQB1rvTvWGkfcvjvuoyzgIDIFx-WSJ-ajmEPKjcq-FatmVO5kjMaVdzq6Kv69n-DTKtGQZQ1allr4E8u95LnKih0HDssOO2R0nicFJLnTKKxmQxoHpSto5jcPD5Aha-OPM:1wnfRK:aaZHOkSQ6IJK8cEN4meGOBK1sWVxARQvfE8KDVhYcmI",
-        "expire_date": "2026-08-08T16:41:30.743Z"
+        "session_data": ".eJxVjMsOgjAQAP9lz6ZpS19w9O43NLvdraAGEgon478bEg56nZnMGzLu25j3JmueGAawcPllhOUp8yH4gfN9UWWZt3UidSTqtE3dFpbX9Wz_BiO2EQZIkYONLgUhdMamnmzwzpSIlTmIiI6hK9hVJut6HzVroppqV4wP3ln4fAHfGDfb:1wnutn:P24R5u6k06xxnMUEApcboJXulSR4fgT6G6P2PU9HnNI",
+        "expire_date": "2026-08-09T09:11:55.594Z"
     }
 },
 {
