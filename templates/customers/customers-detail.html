@@ -3,19 +3,35 @@
 {% block content %}
 <h2 class="fw-bold">Детальная информация об активном клиенте</h2>
 <div class="row bg-white px-3 py-3 mx-2 my-5 rounded pb-5 shadow-lg">
-    <div class="col"></div>
-    <div class="col">
-        <div class="card border-dark shadow" style="background: #eee">
-            <div class="card-body">
-                <h5 class="card-title fw-bold">{{ object.lead.last_name }} {{ object.lead.first_name }}</h5>
-                <p class="card-text">{{ object.lead.phone }}</p>
-                <div class="d-flex justify-content-end fw-bold">{{ object.lead.email }}</div>
-                <div class="d-flex justify-content-center fw-bold">
-                    <a href="/customers/{{ object.pk }}/edit" class="btn btn-primary">Редактировать</a>
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <div class="card border-dark shadow text-center" style="background: #eee">
+            <div class="card-body p-4">
+                <h4 class="card-title fw-bold mb-3">
+                    {{ object.lead.last_name }} {{ object.lead.first_name }}
+                </h4>
+
+                <p class="card-text mb-1 fw-semibold">
+                    {{ object.lead.phone|default:"Телефон не указан" }}
+                </p>
+
+                <p class="card-text text-muted mb-3">
+                    {{ object.lead.email|default:"Email не указан" }}
+                </p>
+
+                {% if object.contract %}
+                <p class="card-text small text-secondary mb-3">
+                    <strong>Контракт:</strong> {{ object.contract.title }} ({{ object.contract.amount }} тг.)
+                </p>
+                {% endif %}
+
+                <div class="d-flex justify-content-center gap-2 mt-4">
+                    <a href="{% url 'client_list' %}" class="btn btn-outline-secondary">Назад</a>
+                    <a href="{% url 'client_edit' object.pk %}" class="btn btn-primary">Редактировать</a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col"></div>
+    <div class="col-md-3"></div>
 </div>
 {% endblock %}

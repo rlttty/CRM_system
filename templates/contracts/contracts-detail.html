@@ -3,19 +3,41 @@
 {% block content %}
 <h2 class="fw-bold">Детальная информация о контракте</h2>
 <div class="row bg-white px-3 py-3 mx-2 my-5 rounded pb-5 shadow-lg">
-    <div class="col"></div>
-    <div class="col">
-        <div class="card border-dark shadow" style="background: #eee">
-            <div class="card-body">
-                <h5 class="card-title fw-bold">{{ object.name }}</h5>
-                <p class="card-text">{{ object.product.name }}. С {{ object.start_date }} по {{ object.end_date }}</p>
-                <div class="d-flex justify-content-end fw-bold">{{ object.cost }}руб</div>
-                <div class="d-flex justify-content-center fw-bold">
-                    <a href="/contracts/{{ object.pk }}/edit" class="btn btn-primary">Редактировать</a>
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <div class="card border-dark shadow text-center" style="background: #eee">
+            <div class="card-body p-4">
+                <h4 class="card-title fw-bold mb-3">
+                    {{ object.title }}
+                </h4>
+
+                <p class="card-text text-muted mb-2 fw-semibold">
+                    Услуга: {{ object.service.title }}
+                </p>
+
+                <p class="card-text mb-3">
+                    С {{ object.created_at|date:"d.m.Y" }} по {{ object.valid_until|date:"d.m.Y" }}
+                </p>
+
+                <div class="fs-4 fw-bold text-success mb-3">
+                    {{ object.amount }} тг.
+                </div>
+
+                {% if object.document %}
+                <div class="mb-4">
+                    <a href="{{ object.document.url }}" class="btn btn-outline-secondary btn-sm" download>
+                        📄 Скачать документ
+                    </a>
+                </div>
+                {% endif %}
+
+                <div class="d-flex justify-content-center gap-2 mt-4">
+                    <a href="{% url 'contract_list' %}" class="btn btn-outline-secondary">Назад</a>
+                    <a href="{% url 'contract_edit' object.pk %}" class="btn btn-primary">Редактировать</a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col"></div>
+    <div class="col-md-3"></div>
 </div>
 {% endblock %}

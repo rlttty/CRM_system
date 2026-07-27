@@ -137,3 +137,13 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# Куда отправлять после успешного входа:
+LOGIN_REDIRECT_URL = '/'
+
+# Куда отправлять после выхода из системы:
+LOGOUT_REDIRECT_URL = '/login/'
+
+# Куда отправлять незалогиненного юзера, если он пытается зайти на защищенную страницу:
+LOGIN_URL = '/login/'

@@ -20,40 +20,69 @@
                     <a class="link-dark text-decoration-none" href="/">CRM BACKOFFICE</a>
                 </span>
             </h1>
+            {% if user.is_authenticated %}
+                <div class="text-muted small mt-2">
+                    <i class="fas fa-user-circle"></i> {{ user.username }}
+                </div>
+            {% endif %}
         </div>
-        <ul class="list-unstyled px-2">
-            {% if perms.products.view_product %}
-            <li><a href="/products/" class="bar-item text-decoration-none px-3 py-3 d-block">
-                <span><i class="fas fa-microchip"></i></span><span class="ml-1"> Услуги</span>
-            </a></li>
-            {% endif %}
-            {% if perms.advertisements.view_advertisement %}
-            <li><a href="/ads/" class="bar-item text-decoration-none px-3 py-3 d-block">
-                <span><i class="fas fa-ad"></i></span><span class="ml-1"> Рекламные компании</span>
-            </a></li>
-            {% endif %}
-            {% if perms.leads.view_lead %}
-            <li><a href="/leads/" class="bar-item text-decoration-none px-3 py-3 d-block">
-                <span><i class="fas fa-user-clock"></i></span><span class="px-1"> Лиды</span>
-            </a></li>
-            {% endif %}
-            {% if perms.contracts.view_contract %}
-            <li><a href="/contracts/" class="bar-item text-decoration-none px-3 py-3 d-block">
-                <span><i class="fas fa-file-alt"></i></span><span class="px-1"> Контракты</span>
-            </a></li>
-            {% endif %}
-            {% if perms.customers.view_customer %}
-            <li><a href="/customers/" class="bar-item text-decoration-none px-3 py-3 d-block">
-                <span><i class="fas fa-user-check"></i></span><span class="px-1"> Активные клиенты</span>
-            </a></li>
-            {% endif %}
-            <li>
-                <hr>
-            </li>
-            <li><a href="/accounts/logout" class="bar-item text-decoration-none px-3 py-3 d-block">
+<ul class="list-unstyled px-2">
+    <!-- Услуги -->
+    {% if perms.marketing.view_service or perms.products.view_product or perms.services.view_service or user.is_superuser %}
+    <li><a href="/products/" class="bar-item text-decoration-none px-3 py-3 d-block">
+        <span><i class="fas fa-microchip"></i></span><span class="ml-1"> Услуги</span>
+    </a></li>
+    {% endif %}
+
+    <!-- Рекламные кампании -->
+    {% if perms.marketing.view_campaign or perms.advertisements.view_advertisement or user.is_superuser %}
+    <li><a href="/ads/" class="bar-item text-decoration-none px-3 py-3 d-block">
+        <span><i class="fas fa-ad"></i></span><span class="ml-1"> Рекламные компании</span>
+    </a></li>
+    {% endif %}
+
+    <!-- Лиды -->
+    {% if perms.clients.view_lead or perms.leads.view_lead or user.is_superuser %}
+    <li><a href="/leads/" class="bar-item text-decoration-none px-3 py-3 d-block">
+        <span><i class="fas fa-user-clock"></i></span><span class="px-1"> Лиды</span>
+    </a></li>
+    {% endif %}
+
+    <!-- Контракты -->
+    {% if perms.contracts.view_contract or user.is_superuser %}
+    <li><a href="/contracts/" class="bar-item text-decoration-none px-3 py-3 d-block">
+        <span><i class="fas fa-file-alt"></i></span><span class="px-1"> Контракты</span>
+    </a></li>
+    {% endif %}
+
+    <!-- Активные клиенты -->
+    {% if perms.clients.view_client or perms.customers.view_customer or user.is_superuser %}
+    <li><a href="/customers/" class="bar-item text-decoration-none px-3 py-3 d-block">
+        <span><i class="fas fa-user-check"></i></span><span class="px-1"> Активные клиенты</span>
+    </a></li>
+    {% endif %}
+
+    <li>
+        <hr>
+    </li>
+
+    {% if user.is_authenticated %}
+    <li>
+        <form action="{% url 'logout' %}" method="post" class="m-0 p-0">
+            {% csrf_token %}
+            <button type="submit" class="bar-item text-decoration-none px-3 py-3 d-block w-100 text-start border-0 bg-transparent text-dark">
                 <span><i class="fas fa-sign-out-alt"></i></span><span class="px-1"> Выход</span>
-            </a></li>
-        </ul>
+            </button>
+        </form>
+    </li>
+    {% else %}
+    <li>
+        <a href="{% url 'login' %}" class="bar-item text-decoration-none px-3 py-3 d-block">
+            <span><i class="fas fa-sign-in-alt"></i></span><span class="px-1"> Войти</span>
+        </a>
+    </li>
+    {% endif %}
+    </ul>
     </div>
     <div class="content px-3 pt-4">
         {% block content %}{% endblock %}
